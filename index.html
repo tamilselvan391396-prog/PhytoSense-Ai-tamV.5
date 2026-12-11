@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#174b35"><meta name="description" content="Bilingual plant health assistant for farmers">
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+<title>PhytoSense – Tamil Farmer Plant Health</title>
+</head>
+<body>
+<header class="top"><div class="brand"><span class="logo">🌿</span><div><b>PhytoSense</b><small data-i18n="tagline">Tamil Traditional Plant Health Guide</small></div></div>
+<button id="langBtn" class="lang">தமிழ்</button></header>
+<main>
+<section class="hero"><div><p class="eyebrow" data-i18n="eyebrow">SMART FARMING • LOCAL KNOWLEDGE</p><h1 data-i18n="headline">A healthier crop starts with one photo.</h1><p data-i18n="intro">Scan a leaf, review the likely disease and explore cautious, evidence-aware traditional plant-care guidance.</p></div><div class="hero-art">🌱</div></section>
+<section class="panel">
+<h2 data-i18n="scanTitle">1. Scan your plant</h2>
+<p class="muted" data-i18n="scanHelp">Choose a clear photo of one affected leaf. Include the whole leaf and good lighting.</p>
+<div class="upload"><input type="file" id="imageInput" accept="image/*" capture="environment"><label for="imageInput" class="uploadBtn">📷 <span data-i18n="choosePhoto">Take photo / Choose photo</span></label><img id="preview" alt="Selected leaf preview" hidden></div>
+<div class="actions"><button id="analyzeBtn" class="primary" disabled data-i18n="analyze">Analyse leaf</button><button id="clearBtn" class="secondary" data-i18n="clear">Clear</button></div>
+<div id="status" class="status" role="status" aria-live="polite" data-i18n="modelLoading">Preparing pretrained model…</div>
+<div class="note"><b data-i18n="modelLabel">Pretrained model:</b> MobileNetV2 PlantVillage (ONNX). <span data-i18n="modelNote">The model runs in your browser after its files load. Internet is needed for the first download.</span></div>
+</section>
+<section id="resultPanel" class="panel" hidden>
+<h2 data-i18n="resultTitle">2. Scan result</h2><div id="result"></div>
+</section>
+<section class="panel">
+<h2 data-i18n="waterTitle">💧 Watering reminder</h2>
+<p class="muted" data-i18n="waterHelp">Set a reminder to check the soil. Water only when the crop and soil actually need it.</p>
+<div class="formrow"><label for="plantName" data-i18n="plant">Plant / crop</label><input id="plantName" placeholder="e.g. Tomato / தக்காளி"></div>
+<div class="formrow"><label for="waterEvery" data-i18n="interval">Remind me every (days)</label><input id="waterEvery" type="number" min="1" max="30" value="2"></div>
+<div class="formrow"><label for="waterTime" data-i18n="time">Reminder time</label><input id="waterTime" type="time" value="07:00"></div>
+<button id="saveReminder" class="primary" data-i18n="saveReminder">Save watering reminder</button>
+<div id="reminderStatus" class="status"></div><div id="reminderList"></div>
+<p class="tiny" data-i18n="waterDisclaimer">Browser notifications require permission and may not fire if the browser is closed. This is a schedule reminder, not a soil-moisture measurement.</p>
+</section>
+<section class="panel">
+<h2 data-i18n="careTitle">3. Traditional plant-care library</h2>
+<p class="muted" data-i18n="careHelp">These are traditional botanical options for further investigation—not guaranteed cures. Confirm the diagnosis and local recommendations before spraying.</p>
+<div id="remedyLibrary" class="library"></div>
+</section>
+<section class="panel">
+<h2 data-i18n="historyTitle">Recent scans</h2><div id="history" class="muted" data-i18n="noHistory">No scans saved on this device yet.</div><button id="clearHistory" class="secondary" data-i18n="clearHistory">Clear scan history</button>
+</section>
+</main>
+<footer><p>PhytoSense • <span data-i18n="footer">Educational decision support. Not a substitute for a plant pathologist or TNAU/KVK advice.</span></p></footer>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<script src="app.js"></script>
+</body></html>
